@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wahyu — Videographer & Personal Branding Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0B0D;
+    --bg-soft: #131315;
+    --card: #161618;
+    --card-line: #2A2A2D;
+    --text: #F2F0EA;
+    --text-dim: #9C9A95;
+    --rec: #E8483A;
+    --gold: #C9A86A;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Space Grotesk', sans-serif;
+    overflow-x:hidden;
+  }
+
+  ::selection{background:var(--rec);color:#fff;}
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.02em;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* film grain texture */
+  .grain{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:50;
+    opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+
+  /* ===== NAV ===== */
+  nav{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:40;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 28px;
+    backdrop-filter:blur(10px);
+    background:linear-gradient(to bottom, rgba(11,11,13,0.9), rgba(11,11,13,0));
+  }
+
+  .nav-mark{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--text-dim);
+  }
+
+  .rec-dot{
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--rec);
+    box-shadow:0 0 0 0 rgba(232,72,58,0.6);
+    animation:pulse 2s infinite;
+  }
+
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(232,72,58,0.5);}
+    70%{box-shadow:0 0 0 8px rgba(232,72,58,0);}
+    100%{box-shadow:0 0 0 0 rgba(232,72,58,0);}
+  }
+
+  .nav-links{
+    display:flex;
+    gap:28px;
+    font-size:13px;
+    color:var(--text-dim);
+  }
+  .nav-links a:hover{color:var(--text);}
+
+  @media (max-width:640px){
+    .nav-links{display:none;}
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    padding-top:90px;
+    border-bottom:1px solid var(--card-line);
+  }
+
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:0;left:0;right:0;height:1px;
+    background:repeating-linear-gradient(90deg, var(--card-line) 0 6px, transparent 6px 12px);
+    opacity:0.5;
+  }
+
+  .timecode{
+    font-size:12px;
+    color:var(--text-dim);
+    margin-bottom:28px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+
+  .timecode .line{
+    width:40px;height:1px;
+    background:var(--card-line);
+  }
+
+  .hero h1{
+    font-size:clamp(48px, 9vw, 108px);
+    line-height:0.95;
+    margin-bottom:18px;
+  }
+
+  .hero h1 em{
+    font-style:italic;
+    color:var(--gold);
+    font-weight:500;
+  }
+
+  .hero-role{
+    font-size:clamp(15px, 2vw, 19px);
+    color:var(--text-dim);
+    max-width:560px;
+    line-height:1.6;
+    margin-bottom:40px;
+  }
+
+  .hero-role strong{
+    color:var(--text);
+    font-weight:500;
+  }
+
+  .hero-cta{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+
+  .btn-primary{
+    background:var(--rec);
+    color:#fff;
+    padding:14px 28px;
+    border-radius:2px;
+    font-size:14px;
+    font-weight:500;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    transition:transform 0.25s ease, background 0.25s ease;
+  }
+  .btn-primary:hover{
+    background:#ff5a4a;
+    transform:translateY(-2px);
+  }
+
+  .btn-ghost{
+    border:1px solid var(--card-line);
+    color:var(--text);
+    padding:14px 28px;
+    border-radius:2px;
+    font-size:14px;
+    transition:border-color 0.25s ease, background 0.25s ease;
+  }
+  .btn-ghost:hover{
+    border-color:var(--gold);
+    background:rgba(201,168,106,0.06);
+  }
+
+  .hero-tags{
+    position:absolute;
+    bottom:50px;
+    right:28px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    font-size:12px;
+    color:var(--text-dim);
+    text-align:right;
+  }
+  @media (max-width:780px){ .hero-tags{display:none;} }
+
+  /* ===== SECTION HEADER ===== */
+  .section{
+    padding:120px 0;
+    border-bottom:1px solid var(--card-line);
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--rec);
+    margin-bottom:16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;height:1px;
+    background:var(--rec);
+  }
+
+  .section h2{
+    font-size:clamp(32px, 4.5vw, 52px);
+    margin-bottom:20px;
+    max-width:680px;
+  }
+
+  .section-lede{
+    color:var(--text-dim);
+    font-size:16px;
+    max-width:560px;
+    line-height:1.7;
+    margin-bottom:64px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:64px;
+    align-items:start;
+  }
+  @media (max-width:780px){
+    .about-grid{grid-template-columns:1fr;gap:40px;}
+  }
+
+  .about-text p{
+    color:var(--text-dim);
+    line-height:1.8;
+    font-size:16px;
+    margin-bottom:18px;
+  }
+  .about-text strong{color:var(--text);font-weight:500;}
+
+  .about-frame{
+    aspect-ratio:4/5;
+    border:1px solid var(--card-line);
+    border-radius:2px;
+    position:relative;
+    background:
+      linear-gradient(160deg, var(--bg-soft), var(--card));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .about-frame .corner{
+    position:absolute;
+    width:18px;height:18px;
+    border:1.5px solid var(--gold);
+  }
+  .about-frame .tl{top:14px;left:14px;border-right:none;border-bottom:none;}
+  .about-frame .tr{top:14px;right:14px;border-left:none;border-bottom:none;}
+  .about-frame .bl{bottom:14px;left:14px;border-right:none;border-top:none;}
+  .about-frame .br{bottom:14px;right:14px;border-left:none;border-top:none;}
+  .about-frame-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--text-dim);
+  }
+
+  .stat-row{
+    display:flex;
+    gap:32px;
+    margin-top:36px;
+    flex-wrap:wrap;
+  }
+  .stat-item .num{
+    font-family:'Fraunces', serif;
+    font-size:34px;
+    color:var(--gold);
+  }
+  .stat-item .label{
+    font-size:12px;
+    color:var(--text-dim);
+    margin-top:4px;
+  }
+
+  /* ===== SERVICES (channels) ===== */
+  .service-list{
+    display:flex;
+    flex-direction:column;
+  }
+
+  .service-row{
+    display:grid;
+    grid-template-columns:80px 1fr 1fr;
+    gap:32px;
+    padding:32px 0;
+    border-top:1px solid var(--card-line);
+    transition:background 0.3s ease;
+  }
+  .service-row:last-child{border-bottom:1px solid var(--card-line);}
+  .service-row:hover{background:rgba(255,255,255,0.015);}
+
+  @media (max-width:780px){
+    .service-row{grid-template-columns:1fr;gap:10px;}
+  }
+
+  .service-ch{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--rec);
+  }
+
+  .service-name{
+    font-family:'Fraunces', serif;
+    font-size:24px;
+    font-weight:500;
+  }
+
+  .service-desc{
+    color:var(--text-dim);
+    font-size:14.5px;
+    line-height:1.7;
+  }
+
+  /* ===== WORK (karya) ===== */
+  .work-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:24px;
+  }
+  @media (max-width:780px){
+    .work-grid{grid-template-columns:1fr;}
+  }
+
+  .work-card{
+    border:1px solid var(--card-line);
+    border-radius:2px;
+    overflow:hidden;
+    transition:border-color 0.3s ease, transform 0.3s ease;
+    display:block;
+  }
+  .work-card:hover{
+    border-color:var(--gold);
+    transform:translateY(-4px);
+  }
+
+  .work-thumb{
+    aspect-ratio:16/9;
+    background:linear-gradient(160deg, var(--bg-soft), var(--card));
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .work-thumb .play{
+    width:52px;height:52px;
+    border-radius:50%;
+    border:1.5px solid var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:background 0.3s ease;
+  }
+  .work-card:hover .work-thumb .play{
+    background:rgba(201,168,106,0.12);
+  }
+
+  .work-thumb .play::after{
+    content:"";
+    width:0;height:0;
+    border-top:8px solid transparent;
+    border-bottom:8px solid transparent;
+    border-left:13px solid var(--gold);
+    margin-left:4px;
+  }
+
+  .work-thumb .tag{
+    position:absolute;
+    top:14px;left:14px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--text-dim);
+    border:1px solid var(--card-line);
+    padding:4px 9px;
+    border-radius:20px;
+    background:rgba(11,11,13,0.6);
+  }
+
+  .work-info{
+    padding:20px;
+  }
+  .work-title{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    font-weight:500;
+    margin-bottom:6px;
+  }
+  .work-role{
+    font-size:13px;
+    color:var(--text-dim);
+  }
+
+  /* ===== EXPERIENCE (episodes) ===== */
+  .ep-list{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+  }
+
+  .ep-row{
+    display:grid;
+    grid-template-columns:140px 1fr;
+    gap:32px;
+    padding:28px 0;
+    border-top:1px solid var(--card-line);
+  }
+  .ep-row:last-child{border-bottom:1px solid var(--card-line);}
+
+  @media (max-width:640px){
+    .ep-row{grid-template-columns:1fr;gap:8px;}
+  }
+
+  .ep-time{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--text-dim);
+    padding-top:4px;
+  }
+
+  .ep-title{
+    font-size:18px;
+    font-weight:500;
+    margin-bottom:6px;
+  }
+
+  .ep-desc{
+    color:var(--text-dim);
+    font-size:14.5px;
+    line-height:1.7;
+  }
+
+  .placeholder-note{
+    margin-top:18px;
+    font-size:13px;
+    color:var(--card-line);
+    font-style:italic;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-section{
+    padding:120px 0;
+    text-align:center;
+    position:relative;
+  }
+
+  .contact-section h2{
+    font-size:clamp(36px, 6vw, 72px);
+    margin-bottom:28px;
+  }
+
+  .contact-section .section-lede{
+    margin-left:auto;
+    margin-right:auto;
+    text-align:center;
+  }
+
+  .contact-actions{
+    display:flex;
+    gap:18px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:8px;
+  }
+
+  footer{
+    padding:32px 28px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:12px;
+    color:var(--text-dim);
+    font-family:'JetBrains Mono', monospace;
+  }
+  @media (max-width:640px){
+    footer{flex-direction:column;gap:10px;text-align:center;}
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<nav>
+  <div class="nav-mark">
+    <span class="rec-dot"></span>
+    WAHYU — ON AIR
+  </div>
+  <div class="nav-links">
+    <a href="#about">Profil</a>
+    <a href="#services">Layanan</a>
+    <a href="#work">Karya</a>
+    <a href="#experience">Pengalaman</a>
+    <a href="#contact">Kontak</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="timecode mono">
+      <span>00:00:00:00</span>
+      <span class="line"></span>
+      <span>REC — PORTOFOLIO</span>
+    </div>
+    <h1>Wahyu<br><em>di balik layar,</em><br>membangun layar.</h1>
+    <p class="hero-role">
+      Videografer & editor video untuk produksi <strong>sinetron stasiun TV swasta</strong>,
+      kini merangkap sebagai <strong>Personal Branding Strategist</strong> — membantu individu
+      dan calon content creator membangun identitas yang dikenali, satu frame pada satu waktu.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Hubungi Saya →</a>
+      <a href="#services" class="btn-ghost">Lihat Layanan</a>
+    </div>
+  </div>
+  <div class="hero-tags mono">
+    <span>4:3 / 16:9</span>
+    <span>BROADCAST READY</span>
+  </div>
+</header>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="eyebrow">PROFIL</div>
+    <h2 class="reveal">Dari ruang editing ke ruang strategi.</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>
+          Saya <strong>Wahyu</strong>, berangkat dari dunia produksi televisi sebagai
+          <strong>videographer dan editor video</strong> untuk tayangan sinetron di stasiun TV swasta.
+          Bertahun-tahun terbiasa membaca cerita lewat shot, transisi, dan ritme penyuntingan
+          mengajarkan satu hal: setiap frame punya tujuan.
+        </p>
+        <p>
+          Dari situ, saya memperluas peran menjadi <strong>Personal Branding Strategist</strong> —
+          membantu tokoh publik dan calon content creator menemukan ciri khas dan positioning
+          yang kuat, lalu menerjemahkannya ke dalam konten dan kehadiran di media sosial yang konsisten.
+        </p>
+      </div>
+      <div class="about-frame reveal">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+        <span class="about-frame-label mono">FOTO PROFIL<br>— upload di sini —</span>
+      </div>
+    </div>
+    <div class="stat-row reveal">
+      <div class="stat-item">
+        <div class="num mono">TV</div>
+        <div class="label">Pengalaman Stasiun TV Swasta</div>
+      </div>
+      <div class="stat-item">
+        <div class="num mono">03</div>
+        <div class="label">Layanan Inti</div>
+      </div>
+      <div class="stat-item">
+        <div class="num mono">IG/TT/YT</div>
+        <div class="label">Platform yang Dikelola</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="eyebrow">LAYANAN</div>
+    <h2>Tiga peran, satu visi: membuat Anda dikenal.</h2>
+    <p class="section-lede">
+      Dirangkai dari pengalaman bertahun-tahun di balik kamera dan meja edit, ditambah pemahaman
+      mendalam soal bagaimana audiens menonton dan mengingat.
+    </p>
+
+    <div class="service-list">
+      <div class="service-row">
+        <div class="service-ch mono">CH.01</div>
+        <div class="service-name">Personal Brand Strategist</div>
+        <div class="service-desc">
+          Membangun identitas, citra, dan positioning seseorang — biasanya tokoh publik atau
+          calon content creator — agar dikenal dengan ciri khas yang kuat dan mudah diingat.
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="service-ch mono">CH.02</div>
+        <div class="service-name">Content Strategist</div>
+        <div class="service-desc">
+          Merancang arah konten: tema, gaya visual, dan jadwal posting, agar selaras dengan
+          brand yang ingin dibangun sekaligus membuka peluang menjangkau audiens lebih luas.
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="service-ch mono">CH.03</div>
+        <div class="service-name">Social Media Manager</div>
+        <div class="service-desc">
+          Mengelola akun, menyusun strategi posting, engagement, dan pertumbuhan di Instagram,
+          TikTok, dan YouTube secara terukur dan berkelanjutan.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="eyebrow">KARYA</div>
+    <h2>Hasil di meja edit.</h2>
+    <p class="section-lede">
+      Sebagian karya editing video yang pernah saya kerjakan.
+    </p>
+
+    <div class="work-grid">
+      <a href="https://drive.google.com/file/d/1W0_wEhtIkmzSWa91XBXQk9x02JODCe1H/view?usp=drivesdk" target="_blank" class="work-card">
+        <div class="work-thumb">
+          <span class="tag mono">EDITOR</span>
+          <span class="play"></span>
+        </div>
+        <div class="work-info">
+          <div class="work-title">Honda — Video Promosi</div>
+          <div class="work-role mono">PERAN: EDITOR VIDEO</div>
+        </div>
+      </a>
+      <a href="https://drive.google.com/file/d/153OKiSZ-ECprqWB7GiTvszDU6yhWWaKb/view?usp=drivesdk" target="_blank" class="work-card">
+        <div class="work-thumb">
+          <span class="tag mono">SHOOT &amp; EDIT</span>
+          <span class="play"></span>
+        </div>
+        <div class="work-info">
+          <div class="work-title">MBG — Video Produksi</div>
+          <div class="work-role mono">PERAN: VIDEOGRAPHER &amp; EDITOR</div>
+        </div>
+      </a>
+    </div>
+    <p class="placeholder-note">+ tambahkan karya lain di sini nanti.</p>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="eyebrow">PENGALAMAN</div>
+    <h2>Rekam jejak di balik layar.</h2>
+    <p class="section-lede">
+      Episode-episode yang membentuk cara saya bekerja hari ini.
+    </p>
+
+    <div class="ep-list">
+      <div class="ep-row">
+        <div class="ep-time mono">EP. 01</div>
+        <div>
+          <div class="ep-title">Videographer & Editor — Sinetron, Stasiun TV Swasta</div>
+          <div class="ep-desc">
+            Bertanggung jawab atas pengambilan gambar dan penyuntingan video untuk produksi
+            sinetron berjalan, memastikan kualitas visual dan ritme cerita konsisten setiap episode.
+          </div>
+        </div>
+      </div>
+      <div class="ep-row">
+        <div class="ep-time mono">EP. 02</div>
+        <div>
+          <div class="ep-title">Personal Branding & Content Strategy — Klien Independen</div>
+          <div class="ep-desc">
+            Menyusun strategi identitas dan arah konten untuk individu yang ingin membangun
+            kehadiran sebagai tokoh publik atau content creator.
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="placeholder-note">+ tambahkan pengalaman atau proyek lain di sini nanti.</p>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">KONTAK</div>
+    <h2>Mari rancang citra Anda<br>di layar berikutnya.</h2>
+    <p class="section-lede">
+      Terbuka untuk kolaborasi seputar videografi, editing, personal branding,
+      dan strategi konten media sosial.
+    </p>
+    <div class="contact-actions">
+      <a href="https://wa.me/6283197462545" class="btn-primary" target="_blank">WhatsApp: 0831-9746-2545 →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 WAHYU</span>
+  <span class="rec-dot" style="display:inline-block;margin-right:6px;"></span>
+  <span>STATUS: AVAILABLE FOR PROJECTS</span>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.15});
+  reveals.forEach(r=>obs.observe(r));
+
+  // respect reduced motion
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.reveal').forEach(r=>r.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
